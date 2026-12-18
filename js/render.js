@@ -1,5 +1,46 @@
 import { prepareRecipe } from "./data.js";
 
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[char];
+    });
+}
+
+export function renderAuthHeader(user) {
+    const loginButton = document.querySelector("#login-view-button");
+    const profileBlock = document.querySelector("#user-profile");
+    const avatarEl = document.querySelector("#user-avatar");
+    const nameEl = document.querySelector("#user-name");
+
+    if (user) {
+        loginButton.hidden = true;
+        profileBlock.hidden = false;
+
+        const fullName = [user.firstName, user.lastName]
+            .filter(Boolean)
+            .join(" ") || user.username || "Пользователь";
+
+        nameEl.textContent = fullName;
+        avatarEl.src = user.image || "";
+        avatarEl.alt = fullName;
+        avatarEl.style.display = user.image ? "inline-block" : "none";
+    } else {
+        loginButton.hidden = false;
+        profileBlock.hidden = true;
+        avatarEl.src = "";
+        avatarEl.alt = "";
+        nameEl.textContent = "";
+    }
+}
+
 export function renderRecipes(recipes, favoriteIds = []) {
     const recipesList = document.querySelector("#recipes-list");
 
@@ -19,19 +60,28 @@ export function renderRecipes(recipes, favoriteIds = []) {
 
         const isFavorite = favoriteIds.includes(String(item.id));
 
+        const difficultyLine = item.difficulty
+            ? `<p>Сложность: ${escapeHTML(item.difficulty)}</p>`
+            : "";
+
         card.innerHTML = `
-            <img src="${item.image}" alt="${item.name}">
+            <img
+                src="${escapeHTML(item.image)}"
+                alt="${escapeHTML(item.name)}"
+            >
 
             <div class="recipe-info">
-                <h3>${item.name}</h3>
+                <h3>${escapeHTML(item.name)}</h3>
 
-                <p>Кухня: ${item.cuisine}</p>
+                <p>Кухня: ${escapeHTML(item.cuisine)}</p>
 
-                <p>Рейтинг: ${item.rating}</p>
+                ${difficultyLine}
+
+                <p>Рейтинг: ${escapeHTML(item.rating)}</p>
 
                 <button
                     class="favorite-button"
-                    data-id="${item.id}"
+                    data-id="${escapeHTML(item.id)}"
                 >
                     ${isFavorite ? "Удалить из избранного" : "В избранное"}
                 </button>
@@ -59,6 +109,18 @@ export function renderRecipeDetails(recipe, favoriteIds = []) {
 
     const isFavorite = favoriteIds.includes(String(recipe.id));
 
+    const ingredients = Array.isArray(recipe.ingredients)
+        ? recipe.ingredients
+        : [];
+
+    const instructions = Array.isArray(recipe.instructions)
+        ? recipe.instructions
+        : [];
+
+    const difficultyLine = recipe.difficulty
+        ? `<p>Сложность: ${escapeHTML(recipe.difficulty)}</p>`
+        : "";
+
     recipesList.innerHTML = `
         <div class="recipe-details">
 
@@ -66,43 +128,45 @@ export function renderRecipeDetails(recipe, favoriteIds = []) {
                 Назад к рецептам
             </button>
 
-            <h2>${recipe.name || "Название отсутствует"}</h2>
+            <h2>${escapeHTML(recipe.name || "Название отсутствует")}</h2>
 
             <img
-                src="${recipe.image || ""}"
-                alt="${recipe.name || "Рецепт"}"
+                src="${escapeHTML(recipe.image || "")}"
+                alt="${escapeHTML(recipe.name || "Рецепт")}"
             >
 
             <button
                 class="favorite-button"
-                data-id="${recipe.id}"
+                data-id="${escapeHTML(recipe.id)}"
             >
                 ${isFavorite ? "Удалить из избранного" : "В избранное"}
             </button>
 
-            <p>Кухня: ${recipe.cuisine || "Не указано"}</p>
+            <p>Кухня: ${escapeHTML(recipe.cuisine || "Не указано")}</p>
 
-            <p>Рейтинг: ${recipe.rating || 0}</p>
+            ${difficultyLine}
+
+            <p>Рейтинг: ${escapeHTML(recipe.rating || 0)}</p>
 
             <h3>Ингредиенты:</h3>
 
             <ul>
-                ${(recipe.ingredients || [])
-                    .map(item => `<li>${item}</li>`)
+                ${ingredients
+                    .map(item => `<li>${escapeHTML(item)}</li>`)
                     .join("")}
             </ul>
 
             <h3>Приготовление:</h3>
 
             <ol>
-                ${(recipe.instructions || [])
-                    .map(item => `<li>${item}</li>`)
+                ${instructions
+                    .map(item => `<li>${escapeHTML(item)}</li>`)
                     .join("")}
             </ol>
 
-            <p>Порции: ${recipe.servings || "Не указано"}</p>
+            <p>Порции: ${escapeHTML(recipe.servings || "Не указано")}</p>
 
-            <p>Калории: ${recipe.caloriesPerServing || "Не указано"}</p>
+            <p>Калории: ${escapeHTML(recipe.caloriesPerServing || "Не указано")}</p>
 
         </div>
     `;

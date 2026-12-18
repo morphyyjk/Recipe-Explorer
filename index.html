@@ -1,27 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Recipe Explorer</title>
+
     <link rel="stylesheet" href="style.css">
+
     <script type="module" src="js/main.js"></script>
 </head>
+
 <body>
 
     <header class="header">
+
         <div class="header-content">
+
             <h1>Recipe Explorer</h1>
 
-            <button id="favorites-toggle">
-                Показать избранное
-                (<span id="favorite-count">0</span>)
-            </button>
+            <div class="header-actions">
+
+                <button id="favorites-toggle">
+                    Показать избранное
+                    (<span id="favorite-count">0</span>)
+                </button>
+
+                <button id="create-view-button" type="button">
+                    Добавить рецепт
+                </button>
+
+                <button id="login-view-button" type="button">
+                    Войти
+                </button>
+
+                <div id="user-profile" class="user-profile" hidden>
+                    <img id="user-avatar" src="" alt="" width="36" height="36">
+                    <span id="user-name"></span>
+                    <button id="logout-button" type="button">Выйти</button>
+                </div>
+
+            </div>
+
         </div>
+
     </header>
 
     <main class="container">
+
+        <section id="auth-section" class="auth-section">
+            <h2>Вход в аккаунт</h2>
+            <p id="auth-notice" class="form-notice" hidden></p>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="login-username">Логин</label>
+                    <input
+                        type="text"
+                        id="login-username"
+                        name="username"
+                        placeholder="emilys"
+                        autocomplete="username"
+                    >
+                    <span class="field-error" id="username-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="emilyspass"
+                        autocomplete="current-password"
+                    >
+                    <span class="field-error" id="password-error"></span>
+                </div>
+
+                <p class="form-error" id="login-error"></p>
+
+                <div class="form-actions">
+                    <button type="submit" id="login-submit">Войти</button>
+                    <button type="button" id="cancel-login-button" class="secondary-button">Назад к списку</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="create-section" class="create-section" hidden>
+            <h2>Новый рецепт</h2>
+
+            <form id="create-recipe-form" novalidate>
+                <div class="form-group">
+                    <label for="recipe-name">Название (3–60 символов)</label>
+                    <input
+                        type="text"
+                        id="recipe-name"
+                        name="name"
+                        placeholder="Например, Домашняя паста"
+                    >
+                    <span class="field-error" id="recipe-name-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipe-cuisine">Кухня (3–30 символов)</label>
+                    <input
+                        type="text"
+                        id="recipe-cuisine"
+                        name="cuisine"
+                        placeholder="Например, Italian"
+                    >
+                    <span class="field-error" id="recipe-cuisine-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipe-difficulty">Сложность</label>
+                    <select id="recipe-difficulty" name="difficulty">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                    <span class="field-error" id="recipe-difficulty-error"></span>
+                </div>
+
+                <p class="form-error" id="create-form-error"></p>
+
+                <div class="form-actions">
+                    <button type="submit" id="create-recipe-submit">Создать рецепт</button>
+                    <button type="button" id="cancel-create-button" class="secondary-button">Отмена</button>
+                </div>
+            </form>
+        </section>
 
         <section class="controls">
 
@@ -29,12 +138,17 @@
                 type="text"
                 id="search-input"
                 placeholder="Поиск рецептов..."
+                aria-label="Поиск рецептов"
             >
 
-            <select id="sort-select">
+            <select id="sort-select" aria-label="Сортировка рецептов">
+
                 <option value="default">Без сортировки</option>
+
                 <option value="rating">По рейтингу</option>
+
                 <option value="name">По названию</option>
+
             </select>
 
         </section>
@@ -42,10 +156,13 @@
         <p id="results-count">Показано рецептов: 0</p>
 
         <section id="recipes-list" class="recipes-list">
+
             <p>Загрузка рецептов...</p>
+
         </section>
 
     </main>
 
 </body>
+
 </html>
