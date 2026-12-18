@@ -1,17 +1,20 @@
-import { getRecipes } from "./api.js";
-
-export let recipes = [];
+import {
+    getRecipes,
+    searchRecipes as searchRecipesAPI
+} from "./api.js";
 
 export async function loadRecipes() {
-    recipes = await getRecipes();
+    return await getRecipes();
+}
 
-    return recipes;
+export async function findRecipes(query) {
+    return await searchRecipesAPI(query);
 }
 
 export function prepareRecipe(recipe) {
     return {
-        id: recipe.id,
-        name: recipe.name || "Название отсутствует",
+        id: String(recipe.id),
+        name: recipe.name || "Без названия",
         image: recipe.image || "",
         cuisine: recipe.cuisine || "Не указано",
         rating: recipe.rating || 0

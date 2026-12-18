@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,24 +6,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recipe Explorer</title>
     <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
-    <header>
-        <h1>Recipe Explorer</h1>
-        <p>Книга рецептов</p>
+    <header class="header">
+        <div class="header-content">
+            <h1>Recipe Explorer</h1>
+
+            <button id="favorites-toggle">
+                Показать избранное
+                (<span id="favorite-count">0</span>)
+            </button>
+        </div>
     </header>
 
-    <main>
-        <section id="recipes-section">
-            <h2>Все рецепты</h2>
+    <main class="container">
 
-            <div id="recipes-list">
-                <p>Загрузка рецептов...</p>
-            </div>
+        <section class="controls">
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Поиск рецептов..."
+            >
+
+            <select id="sort-select">
+                <option value="default">Без сортировки</option>
+                <option value="rating">По рейтингу</option>
+                <option value="name">По названию</option>
+            </select>
+
         </section>
+
+        <p id="results-count">Показано рецептов: 0</p>
+
+        <section id="recipes-list" class="recipes-list">
+            <p>Загрузка рецептов...</p>
+        </section>
+
     </main>
 
-    <script type="module" src="js/main.js"></script>
 </body>
 </html>
